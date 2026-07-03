@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ЭКРАН ЗАГРУЗКИ -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <h1 class="loading-logo-text">Instagram</h1>
+      </div>
+    </div>
+
+    <!-- ЭКРАН АВТОРИЗАЦИИ -->
+    <div id="auth-screen" class="auth-screen" style="display: none;">
+      <div class="auth-wrapper">
+
+        <!-- Формы -->
+        <div class="auth-forms-container">
+
+          <!-- Форма входа -->
+          <div id="login-form" class="auth-box">
+            <h1 class="auth-logo-text">Instagram</h1>
+            <form id="loginFormElement" class="auth-form-element">
+              <div class="input-group">
+                <input type="email" id="loginEmail" placeholder="Email" required autocomplete="email">
+                <label for="loginEmail">Email</label>
+              </div>
+              <div class="input-group">
+                <input type="password" id="loginPassword" placeholder="Пароль" required autocomplete="current-password">
+                <label for="loginPassword">Пароль</label>
+                <button type="button" class="toggle-password-btn" data-target="loginPassword">
+                  <i class="far fa-eye"></i>
+                </button>
+              </div>
+              <button type="submit" class="btn-primary">Войти</button>
+              <div class="auth-divider"><span>ИЛИ</span></div>
+              <button type="button" class="btn-facebook">
+                <i class="fab fa-facebook-square"></i> Войти через Facebook
+              </button>
+              <a href="#" class="forgot-password-link">Забыли пароль?</a>
+            </form>
+          </div>
+
+          <!-- Форма регистрации -->
+          <div id="register-form" class="auth-box" style="display: none;">
+            <h1 class="auth-logo-text">Instagram</h1>
+            <p class="auth-subtitle">Зарегистрируйтесь, чтобы смотреть фото и видео ваших друзей.</p>
+            <button type="button" class="btn-facebook">
+              <i class="fab fa-facebook-square"></i> Войти через Facebook
+            </button>
+            <div class="auth-divider"><span>ИЛИ</span></div>
+            <form id="registerFormElement" class="auth-form-element">
+              <div class="input-group">
+                <input type="email" id="registerEmail" placeholder="Email" required autocomplete="email">
+                <label for="registerEmail">Email</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="registerFullName" placeholder="Имя и фамилия" required autocomplete="name">
+                <label for="registerFullName">Имя и фамилия</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="registerUsername" placeholder="Имя пользователя" required autocomplete="username">
+                <label for="registerUsername">Имя пользователя</label>
+              </div>
+              <div class="input-group">
+                <input type="password" id="registerPassword" placeholder="Пароль" required autocomplete="new-password">
+                <label for="registerPassword">Пароль</label>
+                <button type="button" class="toggle-password-btn" data-target="registerPassword">
+                  <i class="far fa-eye"></i>
+                </button>
+              </div>
+              <p class="register-info-text">
+                Люди, которые пользуются нашим сервисом, могли загрузить вашу контактную информацию в Instagram.
+                <a href="#">Подробнее</a>
+              </p>
+              <p class="register-terms-text">
+                Регистрируясь, вы принимаете наши <a href="#">Условия</a>,
+                <a href="#">Политику конфиденциальности</a> и
+                <a href="#">Политику в отношении файлов cookie</a>.
+              </p>
+              <button type="submit" class="btn-primary">Регистрация</button>
+            </form>
+          </div>
+
+          <!-- Переключатель между формами -->
+          <div class="auth-switch-box">
+            <p id="switch-text">
+              У вас ещё нет аккаунта?
+              <a href="#" id="switch-to-register">Зарегистрироваться</a>
+            </p>
+          </div>
+
+          <div class="auth-app-links">
+            <p>Установите приложение.</p>
+            <div class="app-buttons">
+              <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store"></a>
+              <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- Футер авторизации -->
+      <footer class="auth-footer">
+        <div class="auth-footer-links">
+          <a href="#">Meta</a>
+          <a href="#">Информация</a>
+          <a href="#">Блог</a>
+          <a href="#">Вакансии</a>
+          <a href="#">Помощь</a>
+          <a href="#">API</a>
+          <a href="#">Конфиденциальность</a>
+          <a href="#">Условия</a>
+          <a href="#">Места</a>
+          <a href="#">Instagram Lite</a>
+          <a href="#">Threads</a>
+          <a href="#">Загрузка контактов</a>
+          <a href="#">Meta Verified</a>
+        </div>
+        <div class="auth-footer-bottom">
+          <select class="language-select">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+          <span>© 2024 Instagram from Meta</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
+    <div id="main-screen" class="main-screen" style="display: none;">
+
+      <!-- Навигация слева (десктоп) -->
+      <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h1 class="sidebar-logo">Instagram</h1>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+          </li>
+          <li class="sidebar-item" data-page="search">
+            <i class="fas fa-search"></i>
+            <span>Поиск</span>
+          </li>
+          <li class="sidebar-item" data-page="explore">
+            <i class="far fa-compass"></i>
+            <span>Интересное</span>
+          </li>
+          <li class="sidebar-item" data-page="reels">
+            <i class="fas fa-film"></i>
+            <span>Reels</span>
+          </li>
+          <li class="sidebar-item" data-page="messages">
+            <i class="far fa-paper-plane"></i>
+            <span>Сообщения</span>
+            <span id="unread-badge" class="unread-badge" style="display: none;">0</span>
+          </li>
+          <li class="sidebar-item" data-page="notifications">
+            <i class="far fa-heart"></i>
+            <span>Уведомления</span>
+          </li>
+          <li class="sidebar-item" data-page="create">
+            <i class="far fa-plus-square"></i>
+            <span>Создать</span>
+          </li>
+          <li class="sidebar-item" data-page="profile">
+            <img id="sidebar-avatar" src="default-avatar.png" alt="Аватар" class="sidebar-avatar">
+            <span>Профиль</span>
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+          <button id="logout-btn" class="sidebar-logout">
+            <i class="fas fa-bars"></i>
+            <span>Ещё</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Мобильная навигация снизу -->
+      <nav id="mobile-nav" class="mobile-nav">
+        <a href="#" class="mobile-nav-item active" data-page="home">
+          <i class="fas fa-home"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="search">
+          <i class="fas fa-search"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="create">
+          <i class="far fa-plus-square"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="reels">
+          <i class="fas fa-film"></i>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="profile">
+          <img id="mobile-avatar" src="default-avatar.png" alt="Аватар" class="mobile-avatar-icon">
+        </a>
+      </nav>
+
+      <!-- Главный контент -->
+      <main id="main-content" class="main-content">
+
+        <!-- СТРАНИЦА: ГЛАВНАЯ (ЛЕНТА) -->
+        <div id="page-home" class="page active">
+          <div class="feed-container">
+
+            <!-- Истории -->
+            <div class="stories-container" id="stories-container">
+              <div class="stories-scroll" id="stories-scroll">
+                <!-- Истории генерируются в JS -->
+              </div>
+              <button class="stories-arrow stories-arrow-right" id="stories-next">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <!-- Лента постов -->
+            <div id="feed-posts" class="feed-posts">
+              <!-- Посты генерируются в JS -->
+            </div>
+
+            <!-- Индикатор загрузки -->
+            <div id="feed-loader" class="feed-loader" style="display: none;">
+              <div class="spinner-small"></div>
+            </div>
+
+          </div>
+
+          <!-- Рекомендации (десктоп справа) -->
+          <aside class="suggestions-sidebar">
+            <div class="current-user-info">
+              <img id="current-user-avatar" src="default-avatar.png" alt="Аватар" class="current-user-avatar">
+              <div class="current-user-details">
+                <span id="current-user-username" class="current-user-username"></span>
+                <span id="current-user-fullname" class="current-user-fullname"></span>
+              </div>
+              <button id="switch-account-btn" class="switch-account-btn">Переключиться</button>
+            </div>
+            <div class="suggestions-header">
+              <span>Рекомендации для вас</span>
+              <a href="#" class="see-all-link">Все</a>
+            </div>
+            <div id="suggestions-list" class="suggestions-list">
+              <!-- Генерируется в JS -->
+            </div>
+            <footer class="suggestions-footer">
+              <div class="suggestions-footer-links">
+                <a href="#">Информация</a>
+                <a href="#">Помощь</a>
+                <a href="#">Пресса</a>
+                <a href="#">API</a>
+                <a href="#">Вакансии</a>
+                <a href="#">Конфиденциальность</a>
+                <a href="#">Условия</a>
+                <a href="#">Места</a>
+                <a href="#">Язык</a>
+                <a href="#">Meta Verified</a>
+              </div>
+              <p class="suggestions-copyright">© 2024 INSTAGRAM FROM META</p>
+            </footer>
+          </aside>
+        </div>
+
+        <!-- СТРАНИЦА: ПОИСК -->
+        <div id="page-search" class="page">
+          <div class="search-container">
+            <div class="search-input-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" id="search-input" class="search-input" placeholder="Поиск" autocomplete="off">
+              <button id="search-clear-btn" class="search-clear-btn" style="display: none;">
+                <i class="fas fa-times-circle"></i>
+              </button>
+            </div>
+            <div id="search-results" class="search-results">
+              <div class="search-empty">
+                <p>Введите запрос для поиска</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- СТРАНИЦА: ИНТЕРЕСНОЕ (EXPLORE) -->
+        <div id="page-explore" class="page">
+          <div class="explore-grid" id="explore-grid">
+            <!-- Генерируется в JS -->
+          </div>
+          <div id="explore-loader" class="feed-loader" style="display: none;">
+            <div class="spinner-small"></div>
+          </div>
+        </div>
+
+        <!-- СТРАНИЦА: REELS -->
+        <div id="page-reels" class="page">
+          <div class="reels-container" id="reels-container">
+            <div class="reels-placeholder">
+              <i class="fas fa-film"></i>
+              <h2>Reels</h2>
+              <p>Здесь будут отображаться Reels</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- СТРАНИЦА: СООБЩЕНИЯ -->
+        <div id="page-messages" class="page">
+          <div class="messages-layout">
+            <div class="messages-sidebar" id="messages-sidebar">
+              <div class="messages-header">
+                <span id="messages-username"></span>
+                <div class="messages-header-actions">
+                  <button id="new-message-btn" class="icon-btn"><i class="far fa-edit"></i></button>
+                </div>
+              </div>
+              <div class="messages-search">
+                <input type="text" placeholder="Поиск в Direct" id="messages-search-input">
+              </div>
+              <div id="conversations-list" class="conversations-list">
+                <!-- Генерируется в JS -->
+              </div>
+            </div>
+            <div class="messages-chat" id="messages-chat">
+              <div class="chat-empty-state">
+                <i class="far fa-paper-plane"></i>
+                <h3>Ваши сообщения</h3>
+                <p>Отправляйте фото и сообщения друзьям.</p>
+                <button id="send-first-message-btn" class="btn-primary">Отправить сообщение</button>
+              </div>
+              <div id="chat-window" class="chat-window" style="display: none;">
+                <div class="chat-header">
+                  <button id="chat-back-btn" class="icon-btn back-btn-mobile">
+                    <i class="fas fa-arrow-left"></i>
+                  </button>
+                  <img id="chat-user-avatar" src="default-avatar.png" alt="Аватар" class="chat-user-avatar">
+                  <div class="chat-user-info">
+                    <span id="chat-user-name" class="chat-user-name"></span>
+                    <span id="chat-typing-indicator" class="chat-typing" style="display: none;">печатает...</span>
+                  </div>
+                  <div class="chat-header-actions">
+                    <button class="icon-btn"><i class="fas fa-phone"></i></button>
+                    <button class="icon-btn"><i class="fas fa-video"></i></button>
+                    <button class="icon-btn"><i class="fas fa-info-circle"></i></button>
+                  </div>
+                </div>
+                <div id="chat-messages" class="chat-messages">
+                  <!-- Генерируется в JS -->
+                </div>
+                <div class="chat-input-container">
+                  <button class="icon-btn chat-media-btn"><i class="far fa-image"></i></button>
+                  <input type="text" id="chat-input" class="chat-input" placeholder="Сообщение..." autocomplete="off">
+                  <button id="chat-send-btn" class="chat-send-btn" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Модалка нового сообщения -->
+            <div id="new-message-modal" class="modal" style="display: none;">
+              <div class="modal-overlay"></div>
+              <div class="modal-content new-message-modal-content">
+                <div class="modal-header">
+                  <button class="modal-close-btn">&times;</button>
+                  <h3>Новое сообщение</h3>
+                  <button class="btn-next" id="next-recipient-btn">Далее</button>
+                </div>
+                <div class="modal-body">
+                  <div class="recipient-search">
+                    <span>Кому:</span>
+                    <input type="text" id="recipient-search-input" placeholder="Поиск..." autocomplete="off">
+                  </div>
+                  <div id="recipient-suggestions" class="recipient-suggestions">
+                    <!-- Генерируется в JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- СТРАНИЦА: УВЕДОМЛЕНИЯ -->
+        <div id="page-notifications" class="page">
+          <div class="notifications-container">
+            <h2 class="page-title">Уведомления</h2>
+            <div id="notifications-list" class="notifications-list">
+              <p class="empty-state">У вас пока нет уведомлений</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- СТРАНИЦА: СОЗДАТЬ -->
+        <div id="page-create" class="page">
+          <div class="create-container">
+            <div class="create-header">
+              <h2>Создание новой публикации</h2>
+            </div>
+            <div class="create-body">
+              <div class="upload-area" id="upload-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Перетащите фото или видео сюда</h3>
+                <button id="select-file-btn" class="btn-primary">Выбрать на компьютере</button>
+                <input type="file" id="file-input" accept="image/*,video/*" style="display: none;">
+              </div>
+              <div id="upload-preview" class="upload-preview" style="display: none;">
+                <img id="preview-image" src="" alt="Превью">
+                <div class="upload-details">
+                  <textarea id="caption-input" placeholder="Напишите подпись..." maxlength="2200"></textarea>
+                  <div class="upload-details-row">
+                    <input type="text" id="location-input" placeholder="Добавить место">
+                  </div>
+                  <div class="upload-details-row">
+                    <input type="text" id="tags-input" placeholder="Добавить теги (через запятую)">
+                  </div>
+                  <button id="publish-btn" class="btn-primary">Опубликовать</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- СТРАНИЦА: ПРОФИЛЬ -->
+        <div id="page-profile" class="page">
+          <div class="profile-container">
+            <div class="profile-header">
+              <div class="profile-avatar-section">
+                <img id="profile-avatar" src="default-avatar.png" alt="Аватар" class="profile-avatar-large">
+              </div>
+              <div class="profile-info">
+                <div class="profile-name-row">
+                  <h2 id="profile-username"></h2>
+                  <button id="profile-edit-btn" class="btn-secondary">Редактировать профиль</button>
+                  <button id="profile-follow-btn" class="btn-primary" style="display: none;">Подписаться</button>
+                  <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                </div>
+                <div class="profile-stats">
+                  <span><strong id="profile-posts-count">0</strong> публикаций</span>
+                  <span id="profile-followers-stat"><strong id="profile-followers-count">0</strong> подписчиков</span>
+                  <span><strong id="profile-following-count">0</strong> подписок</span>
+                </div>
+                <div class="profile-bio">
+                  <span id="profile-fullname" class="profile-fullname-bold"></span>
+                  <p id="profile-bio-text"></p>
+                  <a id="profile-website" href="#" target="_blank" style="display: none;"></a>
+                </div>
+              </div>
+            </div>
+            <div class="profile-tabs">
+              <button class="profile-tab active" data-tab="posts">
+                <i class="fas fa-th"></i> ПУБЛИКАЦИИ
+              </button>
+              <button class="profile-tab" data-tab="saved">
+                <i class="far fa-bookmark"></i> СОХРАНЕННОЕ
+              </button>
+              <button class="profile-tab" data-tab="tagged">
+                <i class="far fa-user"></i> ОТМЕТКИ
+              </button>
+            </div>
+            <div id="profile-posts-grid" class="profile-posts-grid">
+              <!-- Генерируется в JS -->
+            </div>
+            <div id="profile-saved-grid" class="profile-posts-grid" style="display: none;">
+              <!-- Генерируется в JS -->
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ПОСТА -->
+    <div id="post-modal" class="modal post-modal" style="display: none;">
+      <div class="modal-overlay"></div>
+      <div class="post-modal-content">
+        <button class="modal-close-btn post-modal-close">&times;</button>
+        <div class="post-modal-image">
+          <img id="post-modal-img" src="" alt="Пост">
+        </div>
+        <div class="post-modal-details">
+          <div class="post-modal-header">
+            <img id="post-modal-avatar" src="default-avatar.png" alt="Аватар" class="post-modal-avatar">
+            <span id="post-modal-username" class="post-modal-username"></span>
+            <span id="post-modal-verified" class="verified-badge" style="display: none;">
+              <i class="fas fa-check-circle"></i>
+            </span>
+            <button class="icon-btn post-modal-more"><i class="fas fa-ellipsis-h"></i></button>
+          </div>
+          <div id="post-modal-comments" class="post-modal-comments">
+            <!-- Комментарии генерируются в JS -->
+          </div>
+          <div class="post-modal-actions">
+            <div class="post-modal-action-buttons">
+              <button id="post-modal-like-btn" class="icon-btn"><i class="far fa-heart"></i></button>
+              <button class="icon-btn"><i class="far fa-comment"></i></button>
+              <button class="icon-btn"><i class="far fa-paper-plane"></i></button>
+              <button id="post-modal-save-btn" class="icon-btn save-btn-right"><i class="far fa-bookmark"></i></button>
+            </div>
+            <div class="post-modal-likes">
+              <strong id="post-modal-likes-count">0</strong> отметок "Нравится"
+            </div>
+            <div class="post-modal-date" id="post-modal-date"></div>
+          </div>
+          <div class="post-modal-add-comment">
+            <input type="text" id="post-modal-comment-input" placeholder="Добавьте комментарий..." autocomplete="off">
+            <button id="post-modal-comment-btn" class="post-comment-btn" disabled>Опубликовать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА СТОРИС -->
+    <div id="story-modal" class="modal story-modal" style="display: none;">
+      <div class="story-modal-content">
+        <button class="modal-close-btn story-modal-close">&times;</button>
+        <div class="story-header-bar">
+          <img id="story-user-avatar" src="default-avatar.png" alt="Аватар" class="story-user-avatar">
+          <span id="story-username"></span>
+          <span id="story-time"></span>
+        </div>
+        <div class="story-progress-bar">
+          <div id="story-progress-fill" class="story-progress-fill"></div>
+        </div>
+        <img id="story-media" src="" alt="Сторис" class="story-media">
+        <div class="story-nav">
+          <button id="story-prev-btn" class="story-nav-btn story-nav-left">&lsaquo;</button>
+          <button id="story-next-btn" class="story-nav-btn story-nav-right">&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ТОСТЫ (УВЕДОМЛЕНИЯ) -->
+    <div id="toast-container" class="toast-container"></div>
+
+  </div>
+
+  <script src="socket.io.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="posts.js"></script>
+  <script src="stories.js"></script>
+  <script src="chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
